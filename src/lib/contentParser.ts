@@ -1,3 +1,4 @@
+import { slugify } from "@/lib/utils/textConverter";
 import fs from "fs";
 import matter from "gray-matter";
 import { notFound } from "next/navigation";
@@ -54,7 +55,7 @@ export const getSinglePage = (folder: string) => {
   );
 
   const singlePages = filterSingleFiles.map((filename) => {
-    const slug = filename.replace(".md", "");
+    const slug = slugify(filename.replace(".md", ""));
     const filePath = path.join(folderPath, filename);
     const pageData = readFile(filePath);
     const { content, data: frontmatter } = matter(pageData);
