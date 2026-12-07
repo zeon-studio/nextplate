@@ -1,6 +1,7 @@
-import fs from "fs";
+import fs from "node:fs";
+import path from "node:path";
+import { slug as slugify } from "github-slugger";
 import matter from "gray-matter";
-import path from "path";
 const configPath = path.join(process.cwd(), "src", "config", "config.json");
 const config = JSON.parse(fs.readFileSync(configPath, "utf8"));
 
@@ -20,17 +21,19 @@ const getData = (folder, groupDepth, locale) => {
     const isFolder = stats.isDirectory();
 
     if (isFolder) {
-      return getData(filepath, groupDepth);
+      return getData(filepath, groupDepth, locale);
     } else if (filename.endsWith(".md") || filename.endsWith(".mdx")) {
       const file = fs.readFileSync(filepath, "utf-8");
       const { data, content } = matter(file);
       const pathParts = filepath.split(path.sep);
       const slug =
         data.slug ||
-        pathParts
+        filepath
+          .replace(/\.[^/.]+$/, "")
+          .split(path.sep)
           .slice(CONTENT_DEPTH)
-          .join("/")
-          .replace(/\.[^/.]+$/, "");
+          .map((part) => slugify(part))
+          .join("/");
       const group = pathParts[groupDepth];
 
       return {
@@ -65,17 +68,19 @@ try {
   // create json files for each locale
   const jsonFiles = {};
 
-  SEARCHABLE_FOLDERS.forEach(key => {
+  SEARCHABLE_FOLDERS.forEach((key) => {
     jsonFiles[key] = [];
   });
 
-
   localeConfig.locales.forEach((locale) => {
     SEARCHABLE_FOLDERS.forEach((folder) => {
-      const folderPosts = getData(`src/content/${locale.value}/${folder}`, 3, locale.value);
+      const folderPosts = getData(
+        `src/content/${locale.value}/${folder}`,
+        3,
+        locale.value,
+      );
       jsonFiles[folder].push(...folderPosts);
     });
-
   });
 
   // save combined posts from all locales
@@ -93,7 +98,6 @@ try {
   });
 
   fs.writeFileSync(`${JSON_FOLDER}/search.json`, JSON.stringify(search));
-
 } catch (err) {
   console.error(err);
 }

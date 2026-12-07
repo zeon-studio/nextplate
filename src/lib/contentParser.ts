@@ -1,6 +1,7 @@
 "server only";
 
 import config from "@/config/config.json";
+import { slugify } from "@/lib/utils/textConverter";
 import { getLocale } from "next-intl/server";
 import fs from "fs";
 import matter from "gray-matter";
@@ -76,7 +77,7 @@ export const getSinglePage = async (
 
   // TODO: Handle fallback to default locale if no files found in current locale
   const singlePages = filterSingleFiles.map((filename) => {
-    const slug = filename.replace(".md", "");
+    const slug = slugify(filename.replace(".md", ""));
     const filePath = path.join(folderPath, filename);
     const pageData = readFile(filePath);
     const { content, data: frontmatter } = matter(pageData);
