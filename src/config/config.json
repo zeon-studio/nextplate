@@ -81,9 +81,9 @@
 
   "llms": {
     "generate_llms_txt": true,
-    "generate_llms_full_txt": false,
-    "generate_individual_md": false,
+    "generate_llms_full_txt": true,
+    "generate_individual_md": true,
     "include": [],
-    "exclude": []
+    "exclude": ["/blog/page/"]
   }
 }

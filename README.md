@@ -89,7 +89,9 @@ After build, this project can generate LLM-friendly files from your built HTML:
 
 - `llms.txt` (index of pages)
 - `llms-full.txt` (full combined content)
-- optional per-page Markdown files
+- one Markdown file per page (`about.md`, `blog/post-1.md`, …)
+
+They are written to `public/` and are gitignored. Only one language is generated, since AI agents understand all of them: English, or the default language when there is no `en` locale. Pages also return their Markdown version when requested with an `Accept: text/markdown` header.
 
 Use one of these ways:
 
@@ -105,9 +107,9 @@ Configuration is in `src/config/config.json` under `llms`:
 
 - `generate_llms_txt`: create `llms.txt`
 - `generate_llms_full_txt`: create `llms-full.txt`
-- `generate_individual_md`: create individual `.md` files
-- `include`: include only selected routes/globs (empty = all)
-- `exclude`: exclude routes/globs
+- `generate_individual_md`: create individual `.md` files and serve them for `Accept: text/markdown` requests
+- `include`: add back routes/globs that `exclude` removed
+- `exclude`: exclude routes/globs (without the language prefix)
 
 **Include / Exclude patterns:**
 
@@ -119,6 +121,7 @@ Configuration is in `src/config/config.json` under `llms`:
 | `/blog/`   | `/blog` and everything under it                  |
 | `/blog/*`  | one segment under `/blog/` (e.g. `/blog/post-1`) |
 | `/blog/**` | any depth under `/blog/`                         |
+| `/`        | every page                                       |
 
 Exclude all blog pages, then add back only single posts:
 

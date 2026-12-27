@@ -1,20 +1,17 @@
 "use client";
 
-import searchData from ".json/search.json" with { type: "json" };
+import searchData from "../../../.json/search.json" with { type: "json" };
 import { useTranslations } from "next-intl";
 import React, { useEffect, useState } from "react";
 import SearchResult, { type ISearchItem } from "./SearchResult";
 
 const SearchModal = () => {
   const [searchString, setSearchString] = useState("");
-
-  // handle input change
-  const handleSearch = (e: React.FormEvent<HTMLInputElement>) => {
-    setSearchString(e.currentTarget.value.replace("\\", "").toLowerCase());
-  };
+  const [searchResult, setSearchResult] = useState<ISearchItem[]>([]);
+  const [totalTime, setTotalTime] = useState("0.000");
 
   // generate search result
-  const doSearch = (searchData: ISearchItem[]) => {
+  const doSearch = (searchData: ISearchItem[], searchString: string) => {
     const regex = new RegExp(`${searchString}`, "gi");
     if (searchString === "") {
       return [];
@@ -42,11 +39,19 @@ const SearchModal = () => {
     }
   };
 
-  // get search result
-  const startTime = performance.now();
-  const searchResult = doSearch(searchData);
-  const endTime = performance.now();
-  const totalTime = ((endTime - startTime) / 1000).toFixed(3);
+  // update search string and result
+  const updateSearch = (value: string) => {
+    setSearchString(value);
+    const startTime = performance.now();
+    setSearchResult(doSearch(searchData, value));
+    const endTime = performance.now();
+    setTotalTime(((endTime - startTime) / 1000).toFixed(3));
+  };
+
+  // handle input change
+  const handleSearch = (e: React.FormEvent<HTMLInputElement>) => {
+    updateSearch(e.currentTarget.value.replace("\\", "").toLowerCase());
+  };
 
   // search dom manipulation
   useEffect(() => {
@@ -140,7 +145,7 @@ const SearchModal = () => {
             <span className="sr-only">search icon</span>
             {searchString ? (
               <svg
-                onClick={() => setSearchString("")}
+                onClick={() => updateSearch("")}
                 viewBox="0 0 512 512"
                 height="18"
                 width="18"
