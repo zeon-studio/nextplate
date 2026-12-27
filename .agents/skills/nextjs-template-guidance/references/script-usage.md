@@ -17,7 +17,7 @@ Compiles the application for production.
 
 ### `pnpm postbuild`
 Runs automatically after `npm run build`.
-- **What it does**: Executes `next-sitemap` to generate the XML sitemap, followed by `node scripts/llmsGenerator.mjs` to generate AI-friendly documentation files (`llms.txt`, `llms-full.txt`).
+- **What it does**: Executes `next-sitemap` to generate the XML sitemap, followed by `node scripts/llmsGenerator.mjs` to generate AI-friendly files (`llms.txt`, `llms-full.txt` and one `.md` file per page).
 
 ### `pnpm remove-darkmode`
 A utility script to strip dark mode capabilities from the template.
@@ -29,7 +29,8 @@ The custom logic is housed in the `scripts/` folder.
 
 - **`themeGenerator.mjs`**: Reads `src/config/theme.json` and outputs CSS variables into `src/styles/generated-theme.css`. Must never be bypassed.
 - **`jsonGenerator.mjs`**: Scans the markdown content (defined in `config.json` -> `settings.searchable_folders`) and compiles it into a `search.json` file used by the `<SearchModal />` component.
-- **`llmsGenerator.mjs`**: Reads the output HTML (or markdown) and generates standard `llms.txt` files for AI ingestion, adhering to the configuration in `config.json` -> `llms`.
+- **`llmsGenerator.mjs`**: Converts the built HTML pages to `llms.txt`, `llms-full.txt` and `.md` files in `public/` (gitignored), configured by `config.json` -> `llms`.
+- **`llmsRoutes.mjs`**: Matches the `llms.include` / `llms.exclude` patterns. Shared by `llmsGenerator.mjs` and `next.config.mjs`, which serves the `.md` files for `Accept: text/markdown` requests.
 
 ## Common Mistakes / What NOT to do
 

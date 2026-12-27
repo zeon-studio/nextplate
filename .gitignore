@@ -20,9 +20,9 @@ package-lock.json
 /build
 
 # llms generated files
-public/*.md
-public/llms.txt
-public/llms-full.txt
+/public/**/*.md
+/public/llms.txt
+/public/llms-full.txt
 
 # misc
 .DS_Store

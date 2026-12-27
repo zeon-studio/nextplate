@@ -1,3 +1,5 @@
+import "./eslint.typescript6.mjs"; // must stay first
+
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
 import { defineConfig, globalIgnores } from "eslint/config";
