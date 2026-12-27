@@ -8,13 +8,15 @@ const config = JSON.parse(fs.readFileSync(configPath, "utf8"));
 const CONTENT_DEPTH = 2;
 const JSON_FOLDER = "./.json";
 const SEARCHABLE_FOLDERS = config.settings.searchable_folders;
+const buildDrafts = process.env.BUILD_DRAFTS === "true";
+const buildFuture = process.env.BUILD_FUTURE === "true";
 
 // get data from markdown
 const getData = (folder, groupDepth) => {
   const getPath = fs.readdirSync(folder);
   const removeIndex = getPath.filter((item) => !item.startsWith("_"));
 
-  const getPaths = removeIndex.flatMap((filename) => {
+  const pages = removeIndex.flatMap((filename) => {
     const filepath = path.join(folder, filename);
     const stats = fs.statSync(filepath);
     const isFolder = stats.isDirectory();
@@ -24,6 +26,11 @@ const getData = (folder, groupDepth) => {
     } else if (filename.endsWith(".md") || filename.endsWith(".mdx")) {
       const file = fs.readFileSync(filepath, "utf-8");
       const { data, content } = matter(file);
+
+      // same rules as src/lib/contentParser.ts, hidden pages must not be searchable
+      if (data.draft && !buildDrafts) return [];
+      if (new Date(data.date || 0) > new Date() && !buildFuture) return [];
+
       const pathParts = filepath.split(path.sep);
       const slug =
         data.slug ||
@@ -51,10 +58,7 @@ const getData = (folder, groupDepth) => {
     }
   });
 
-  const publishedPages = getPaths.filter(
-    (page) => !page.frontmatter?.draft && page,
-  );
-  return publishedPages;
+  return pages;
 };
 
 try {

@@ -226,7 +226,8 @@ async function renderServerRoutes(routes) {
 
   const slash = config.site.trailing_slash ? "/" : "";
   const port = await getFreePort();
-  const baseUrl = `http://127.0.0.1:${port}`;
+  const { base_path = "/" } = config.site;
+  const baseUrl = `http://127.0.0.1:${port}${base_path === "/" ? "" : base_path}`;
   const server = spawn(process.execPath, [STANDALONE_SERVER], {
     env: { ...process.env, PORT: String(port), HOSTNAME: "127.0.0.1" },
     stdio: "ignore",

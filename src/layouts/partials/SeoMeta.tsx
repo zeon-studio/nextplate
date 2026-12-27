@@ -1,6 +1,7 @@
 "use client";
 
 import config from "@/config/config.json";
+import { basePath } from "@/lib/utils/basePath";
 import { plainify } from "@/lib/utils/textConverter";
 import { usePathname } from "next/navigation";
 
@@ -20,7 +21,7 @@ const SeoMeta = ({
   noindex?: boolean;
 }) => {
   const { meta_image, meta_author, meta_description } = config.metadata;
-  const { base_url } = config.site;
+  const base_url = config.site.base_url + basePath;
   const pathname = usePathname();
 
   return (

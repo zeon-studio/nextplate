@@ -3,6 +3,7 @@ import config from "@/config/config.json";
 import theme from "@/config/theme.json";
 import Announcement from "@/helpers/Announcement";
 import TwSizeIndicator from "@/helpers/TwSizeIndicator";
+import { withBasePath } from "@/lib/utils/basePath";
 import Footer from "@/partials/Footer";
 import Header from "@/partials/Header";
 import Providers from "@/partials/Providers";
@@ -30,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
 
         {/* favicon */}
-        <link rel="shortcut icon" href={config.site.favicon} />
+        <link rel="shortcut icon" href={withBasePath(config.site.favicon)} />
         {/* theme meta */}
         <meta name="theme-name" content="nextplate" />
         <meta name="msapplication-TileColor" content="#000000" />
