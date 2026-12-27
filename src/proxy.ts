@@ -8,6 +8,7 @@ export default function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
+    "/", // the pattern below misses the homepage when a base path is set
     "/((?!api|_next/static|_next/image|favicon.ico|robots.txt|.*\\.(?:svg|png|jpg|jpeg|gif|webp|md|txt|xml)$).*)",
   ],
 };

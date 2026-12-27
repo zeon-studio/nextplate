@@ -1,3 +1,5 @@
+import { withBasePath } from "@/lib/utils/basePath";
+
 function Video({
   title,
   width = 500,
@@ -20,7 +22,7 @@ function Video({
       {...rest}
     >
       <source
-        src={src.match(/^http/) ? src : `/videos/${src}`}
+        src={src.match(/^http/) ? src : withBasePath(`/videos/${src}`)}
         type="video/mp4"
       />
       {title}

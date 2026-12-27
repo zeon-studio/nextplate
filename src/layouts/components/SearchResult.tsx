@@ -1,5 +1,6 @@
 "use client";
 
+import { withBasePath } from "@/lib/utils/basePath";
 import { plainify, titleify } from "@/lib/utils/textConverter";
 import { useLocale, useTranslations } from "next-intl";
 import Image from "next/image";
@@ -158,7 +159,7 @@ const SearchResult = ({
                     {item.frontmatter.image && (
                       <div className="search-result-item-image">
                         <Image
-                          src={item.frontmatter.image}
+                          src={withBasePath(item.frontmatter.image)}
                           alt={item.frontmatter.title}
                           width={100}
                           height={100}
@@ -167,7 +168,7 @@ const SearchResult = ({
                     )}
                     <div className="search-result-item-body">
                       <a
-                        href={`/${item.slug}`}
+                        href={withBasePath(`/${item.slug}`)}
                         className="search-result-item-title search-result-item-link"
                       >
                         {matchUnderline(item.frontmatter.title, searchString)}

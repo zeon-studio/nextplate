@@ -1,4 +1,7 @@
 import config from "@/config/config.json";
+import { getPathname } from "@/i18n/routing";
+import { basePath } from "@/lib/utils/basePath";
+import { useLocale } from "next-intl";
 import {
   IoLogoFacebook,
   IoLogoLinkedin,
@@ -8,7 +11,7 @@ import {
 
 const Share = ({
   title,
-  description,
+  description = "",
   slug,
   className,
 }: {
@@ -17,14 +20,21 @@ const Share = ({
   slug: string;
   className?: string;
 }) => {
-  const { base_url } = config.site;
+  const base_url = config.site.base_url + basePath;
+  const path = getPathname({
+    href: `/${config.settings.blog_folder}/${slug}`,
+    locale: useLocale(),
+  });
+  const url = encodeURIComponent(base_url + path);
+  const text = encodeURIComponent(title);
+  const summary = encodeURIComponent(description);
 
   return (
     <ul className={className}>
       <li className="inline-block">
         <a
           aria-label="facebook share button"
-          href={`https://facebook.com/sharer/sharer.php?u=${base_url}/${slug}`}
+          href={`https://facebook.com/sharer/sharer.php?u=${url}`}
           target="_blank"
           rel="noreferrer noopener"
         >
@@ -34,7 +44,7 @@ const Share = ({
       <li className="inline-block">
         <a
           aria-label="twitter share button"
-          href={`https://twitter.com/intent/tweet/?text=${title}&amp;url=${base_url}/${slug}`}
+          href={`https://twitter.com/intent/tweet/?text=${text}&url=${url}`}
           target="_blank"
           rel="noreferrer noopener"
         >
@@ -44,7 +54,7 @@ const Share = ({
       <li className="inline-block">
         <a
           aria-label="linkedin share button"
-          href={`https://www.linkedin.com/shareArticle?mini=true&url=${base_url}/${slug}&title=${title}&summary=${description}&source=${base_url}`}
+          href={`https://www.linkedin.com/shareArticle?mini=true&url=${url}&title=${text}&summary=${summary}&source=${encodeURIComponent(base_url)}`}
           target="_blank"
           rel="noreferrer noopener"
         >
@@ -54,7 +64,7 @@ const Share = ({
       <li className="inline-block">
         <a
           aria-label="pinterest share button"
-          href={`https://pinterest.com/pin/create/button/?url=${base_url}/${slug}&media=&description=${description}`}
+          href={`https://pinterest.com/pin/create/button/?url=${url}&media=&description=${summary}`}
           target="_blank"
           rel="noreferrer noopener"
         >

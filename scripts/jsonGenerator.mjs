@@ -15,7 +15,7 @@ const getData = (folder, groupDepth, locale) => {
   const getPath = fs.readdirSync(folder);
   const removeIndex = getPath.filter((item) => !item.startsWith("_"));
 
-  const getPaths = removeIndex.flatMap((filename) => {
+  const pages = removeIndex.flatMap((filename) => {
     const filepath = path.join(folder, filename);
     const stats = fs.statSync(filepath);
     const isFolder = stats.isDirectory();
@@ -25,6 +25,10 @@ const getData = (folder, groupDepth, locale) => {
     } else if (filename.endsWith(".md") || filename.endsWith(".mdx")) {
       const file = fs.readFileSync(filepath, "utf-8");
       const { data, content } = matter(file);
+
+      // same rules as src/lib/contentParser.ts, hidden pages must not be searchable
+      if (data.draft || new Date(data.date || 0) > new Date()) return [];
+
       const pathParts = filepath.split(path.sep);
       const slug =
         data.slug ||
@@ -53,10 +57,7 @@ const getData = (folder, groupDepth, locale) => {
     }
   });
 
-  const publishedPages = getPaths.filter(
-    (page) => !page.frontmatter?.draft && page,
-  );
-  return publishedPages;
+  return pages;
 };
 
 try {

@@ -237,7 +237,8 @@ function getFreePort() {
 async function renderServerRoutes(routes) {
   const slash = config.site.trailing_slash ? "/" : "";
   const port = await getFreePort();
-  const baseUrl = `http://127.0.0.1:${port}`;
+  const { base_path = "/" } = config.site;
+  const baseUrl = `http://127.0.0.1:${port}${base_path === "/" ? "" : base_path}`;
   // the standalone server only exists when built with BUILD_STANDALONE=true
   const command = fs.existsSync(STANDALONE_SERVER)
     ? [STANDALONE_SERVER]

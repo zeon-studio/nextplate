@@ -6,6 +6,7 @@ import TwSizeIndicator from "@/helpers/TwSizeIndicator";
 import { getLocaleMenu } from "@/lib/getLocaleMenu";
 import { getDir } from "@/lib/utils/checkRTL";
 import { routing } from "@/i18n/routing";
+import { withBasePath } from "@/lib/utils/basePath";
 import Footer from "@/partials/Footer";
 import Header from "@/partials/Header";
 import Providers from "@/partials/Providers";
@@ -55,7 +56,7 @@ export default async function RootLayout({
         />
 
         {/* favicon */}
-        <link rel="shortcut icon" href={config.site.favicon} />
+        <link rel="shortcut icon" href={withBasePath(config.site.favicon)} />
         {/* theme meta */}
         <meta name="theme-name" content="nextplate" />
         <meta name="msapplication-TileColor" content="#000000" />
