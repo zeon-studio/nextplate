@@ -6,6 +6,10 @@ import remarkGfm from "remark-gfm";
 
 const components = {
   ...shortcodes,
+  // markdown links
+  a: ({ href, ...rest }: ComponentProps<"a">) => (
+    <a href={href && withBasePath(href)} {...rest} />
+  ),
   // markdown images
   img: ({ src, alt = "", ...rest }: ComponentProps<"img">) => (
     // eslint-disable-next-line @next/next/no-img-element
