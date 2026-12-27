@@ -76,7 +76,7 @@ export const getSinglePage = (folder: string) => {
     (page) => (buildDrafts || !page.frontmatter.draft) && page,
   );
   const filterByDate = publishedPages.filter(
-    (page) => buildFuture || new Date(page.frontmatter.date || new Date()) <= now,
+    (page) => buildFuture || new Date(page.frontmatter.date || now) <= now,
   );
 
   return filterByDate;
